@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-template:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet: [ '8.0.x', '9.0.x' ]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: Install template
+        run: dotnet new install . --force
+
+      - name: Generate solution from template
+        run: |
+          mkdir -p _verify
+          cd _verify
+          dotnet new cleanarch -n Acme.Sales
+          cd Acme.Sales
+
+      - name: Build generated solution
+        working-directory: _verify/Acme.Sales
+        run: dotnet build --configuration Release
+
+      - name: Test generated solution
+        working-directory: _verify/Acme.Sales
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+  pack:
+    needs: verify-template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Pack template
+        run: dotnet pack CompanyName.CleanArchTemplate.csproj --configuration Release --output ./artifacts
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cleanarch-template
+          path: ./artifacts/*.nupkg
