@@ -54,7 +54,7 @@ jobs:
           dotnet-version: '9.0.x'
 
       - name: Pack template
-        run: dotnet pack CompanyName.CleanArchTemplate.csproj --configuration Release --output ./artifacts
+        run: dotnet pack build/CompanyName.CleanArchTemplate.csproj --configuration Release --output ./artifacts
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

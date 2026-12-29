@@ -22,11 +22,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include=".template.config\**\*" Exclude=".template.config\**\*.binlog" />
-    <Content Include="src\**\*" Exclude="src\**\*.binlog" />
-    <Content Include="tests\**\*" Exclude="tests\**\*.binlog" />
-    <Content Include="CompanyName.slnx" />
-    <None Include="README.md" Pack="true" PackagePath="" />
+    <Content Include="..\.template.config\**\*" Exclude="..\.template.config\**\*.binlog" Pack="true" PackagePath="content\.template.config\%(RecursiveDir)%(Filename)%(Extension)">
+    </Content>
+    <Content Include="..\src\**\*" Exclude="..\src\**\*.binlog;..\src\**\bin\**;..\src\**\obj\**" Pack="true" PackagePath="content\src\%(RecursiveDir)%(Filename)%(Extension)">
+    </Content>
+    <Content Include="..\tests\**\*" Exclude="..\tests\**\*.binlog;..\tests\**\bin\**;..\tests\**\obj\**" Pack="true" PackagePath="content\tests\%(RecursiveDir)%(Filename)%(Extension)">
+    </Content>
+    <Content Include="..\CompanyName.slnx" Pack="true" PackagePath="content\CompanyName.slnx">
+    </Content>
+    <None Include="..\README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
 </Project>

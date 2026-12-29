@@ -45,6 +45,31 @@
   "primaryOutputs": [
     { "path": "CompanyName.slnx" }
   ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "**/[Bb]in/**",
+            "**/[Oo]bj/**",
+            "**/.git/**",
+            "**/.github/**",
+            "**/.vs/**",
+            "**/_verify/**",
+            "build/**",
+            "**/build/**",
+            "artifacts/**",
+            "**/artifacts/**",
+            "*.py",
+            "**/*.py",
+            "README.md",
+            "LICENSE",
+            "**/*.sln"
+          ]
+        }
+      ]
+    }
+  ],
   "postActions": [
     {
       "id": "restore",
